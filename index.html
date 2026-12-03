@@ -155,28 +155,11 @@
   .pager {
     display: flex;
     gap: 8px;
-    justify-content: space-between;
-    margin-block: 16px;
+    padding-top: 0;
+    flex-wrap: nowrap;
   }
 
-  summary {
-    display: list-item;
-    min-height: 44px;
-    padding-block: 10px;
-    cursor: pointer;
-  }
-
-  textarea {
-    display: block;
-    width: 100%;
-    min-height: 13rem;
-    margin: 6px 0;
-    padding: 10px;
-    border: 1px solid var(--edge);
-    background: var(--panel);
-    color: var(--ink);
-    font: inherit;
-  }
+  .pager button { flex: 1; }
 
   #status { margin: 8px 0; font-size: .9rem; }
 </style>
@@ -190,6 +173,10 @@
     <button id="mode">Light mode</button>
     <button id="wake" aria-pressed="false">Keep awake</button>
   </div>
+  <nav id="pager" class="controls pager" hidden aria-label="Song navigation">
+    <button id="previous" disabled="">Previous Song</button>
+    <button id="next">Next Song</button>
+  </nav>
 </header>
 
 <main>
@@ -236,17 +223,7 @@ Deck the halls with boughs of holly.”</p><p>Rockin’ around the Christmas tre
 have a happy holiday.
 Ev’ryone dancing merrily in the
 new old fashioned way.</p></div>
-    <p id="empty" hidden="">Use Edit lyrics to add the words for this song.</p>
-    <nav class="pager" aria-label="Song navigation">
-      <button id="previous" disabled="">Previous Song</button>
-      <button id="next">Next Song</button>
-    </nav>
-    <details id="editor">
-      <summary>Edit lyrics</summary>
-      <label for="input">Paste lyrics with a blank line between verses.</label>
-      <textarea id="input" spellcheck="false"></textarea>
-      <button id="save">Save lyrics</button>
-    </details>
+    <p id="empty" hidden="">Lyrics are unavailable for this song.</p>
   </section>
   <p id="status" role="status"></p>
 </main>
@@ -325,14 +302,13 @@ new old fashioned way.</p></div>
     byId('home').hidden = current < 0;
     byId('index').hidden = current >= 0;
     byId('song').hidden = current < 0;
+    byId('pager').hidden = current < 0;
 
     if (current >= 0) {
       byId('number').textContent = 'Song ' + (current + 1) + ' of ' + songs.length;
       byId('songtitle').textContent = titles[current];
       byId('previous').disabled = current === 0;
       byId('next').disabled = current === songs.length - 1;
-      byId('editor').open = false;
-      byId('input').value = songs[current];
       showLyrics();
       byId('songtitle').focus({ preventScroll: true });
     }
@@ -350,16 +326,6 @@ new old fashioned way.</p></div>
     mode = mode === 'dark' ? 'light' : 'dark';
     write('mode', mode);
     applyDisplay();
-  };
-
-  byId('save').onclick = () => {
-    songs[current] = byId('input').value.trim().replace(/\r\n?/g, '\n');
-    const stored = write('lyrics-' + current, songs[current]);
-    showLyrics();
-    byId('editor').open = false;
-    byId('status').textContent = stored
-      ? 'Lyrics saved in this browser.'
-      : 'Lyrics updated for this session. Download a copy to keep them.';
   };
 
   byId('export').onclick = () => {
@@ -396,7 +362,7 @@ new old fashioned way.</p></div>
       }
 
       wakeLock = lock;
-      wake.textContent = 'Awake';
+      wake.textContent = 'Allow sleep';
       wake.setAttribute('aria-pressed', 'true');
       lock.addEventListener('release', () => {
         if (wakeLock === lock) wakeLock = undefined;
