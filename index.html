@@ -1,1217 +1,528 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#163a24">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ukulele Friends Holiday Show — December 16, 2026</title>
 <style>
   :root {
-    --bg-color: #fbf7ef;
-    --surface-color: #ffffff;
-    --surface-alt: #f3ece0;
-    --text-color: #1b241d;
-    --text-muted: #4b5a4e;
-    --accent-red: #a61c24;
-    --accent-red-soft: #f9e6e7;
-    --accent-green: #184e2e;
-    --accent-green-soft: #e4f1e8;
-    --accent-gold: #b58419;
-    --border-color: #d9cebc;
-    --btn-bg: #184e2e;
-    --btn-text: #ffffff;
-    --btn-secondary-bg: #efe6d5;
-    --btn-secondary-text: #1b241d;
-    --lyric-size: 22px;
-    --lyric-line-height: 1.5;
-    --shadow: 0 2px 10px rgba(24, 78, 46, 0.08);
+    color-scheme: light;
+    --paper: #fffaf1;
+    --ink: #251e18;
+    --accent: #802334;
+    --panel: #fffdf8;
+    --edge: #d8c6ae;
+    --lyric-size: 1.55rem;
   }
 
-  [data-theme="dark"] {
-    --bg-color: #0e1711;
-    --surface-color: #17241b;
-    --surface-alt: #1f3024;
-    --text-color: #f3efe6;
-    --text-muted: #b3c2b7;
-    --accent-red: #e04850;
-    --accent-red-soft: #36181a;
-    --accent-green: #388e58;
-    --accent-green-soft: #173322;
-    --accent-gold: #e3b341;
-    --border-color: #2c4233;
-    --btn-bg: #2a7245;
-    --btn-text: #ffffff;
-    --btn-secondary-bg: #223528;
-    --btn-secondary-text: #f3efe6;
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  :root[data-mode="dark"] {
+    color-scheme: dark;
+    --paper: #141c18;
+    --ink: #f8efdf;
+    --accent: #ffbdc2;
+    --panel: #202b24;
+    --edge: #52655a;
   }
 
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
-  html, body {
+  body {
     margin: 0;
-    padding: 0;
-    width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.45 system-ui, sans-serif;
   }
 
-  /* Compact Performance Top Bar */
-  .top-bar {
+  header {
     position: sticky;
     top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 8px 10px;
-    background-color: var(--surface-color);
-    border-bottom: 2px solid var(--accent-gold);
-    box-shadow: var(--shadow);
+    z-index: 1;
+    background: var(--paper);
+    border-bottom: 1px solid var(--edge);
   }
 
-  .top-bar-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  main, .controls {
+    max-width: 48rem;
+    margin: auto;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
   }
 
-  .ctrl-btn {
-    min-height: 44px;
+  main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-block: 6px;
+  }
+
+  button {
     min-width: 44px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background-color: var(--btn-secondary-bg);
-    color: var(--btn-secondary-text);
-    font-size: 16px;
-    font-weight: 700;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    user-select: none;
   }
 
-  .ctrl-btn:active {
-    transform: scale(0.97);
-  }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #mode { margin-inline-start: auto; }
 
-  .ctrl-btn.primary {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-color: var(--btn-bg);
-  }
-
-  .font-readout {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    min-width: 34px;
+  .cover {
+    margin: 14px 0 22px;
+    padding: 20px 10px 12px;
+    border: 1px solid #ab8349;
+    border-radius: 18px;
+    background: #173c31;
+    color: #fff7e4;
+    box-shadow: inset 0 0 0 4px #254a3d;
     text-align: center;
   }
 
-  .wake-status {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background-color: var(--accent-green-soft);
-    color: var(--accent-green);
-    white-space: nowrap;
+  h1, h2 {
+    margin: .2em 0;
+    font-family: Georgia, serif;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
   }
 
-  /* Main Container */
-  .container {
-    width: 100%;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 10px 12px 32px 12px;
-  }
+  h1 { font-size: clamp(2rem, 8vw, 3.6rem); }
+  h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
 
-  /* Home / Index View */
-  .hero-header {
-    text-align: center;
-    background: linear-gradient(160deg, var(--surface-color) 0%, var(--surface-alt) 100%);
-    border: 2px solid var(--accent-gold);
-    border-radius: 16px;
-    padding: 16px 12px 14px 12px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-  }
-
-  .show-title {
-    margin: 0;
-    font-size: clamp(26px, 6.5vw, 38px);
-    line-height: 1.15;
-    font-weight: 800;
-    color: var(--accent-red);
-    letter-spacing: -0.01em;
-  }
-
-  .show-subtitle {
-    margin: 6px 0 10px 0;
-    font-size: clamp(17px, 4.5vw, 22px);
-    font-weight: 700;
-    color: var(--accent-green);
-    text-align: center;
-  }
-
-  .artwork-frame {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    background-color: var(--surface-color);
-  }
-
-  .artwork-frame svg {
+  time {
     display: block;
-    width: 100%;
+    margin-top: 9px;
+    color: #ffe1a0;
+    font-weight: 650;
+  }
+
+  canvas {
+    display: block;
+    width: min(100%, 24rem);
     height: auto;
+    margin: 8px auto 0;
   }
 
-  .toc-heading {
-    margin: 14px 2px 8px 2px;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--accent-green);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .toc-list {
+  ol {
     list-style: none;
-    margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    margin: 0 0 16px;
+    counter-reset: song;
   }
 
-  .toc-item-btn {
-    width: 100%;
-    min-height: 54px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    border-left: 6px solid var(--accent-red);
-    background-color: var(--surface-color);
-    color: var(--text-color);
-    text-align: left;
-    font-size: 19px;
-    font-weight: 700;
+  li { counter-increment: song; margin: 6px 0; }
+
+  li a {
     display: flex;
     align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-
-  .toc-item-btn:nth-child(even) {
-    border-left-color: var(--accent-green);
-  }
-
-  .toc-item-btn:active {
-    background-color: var(--surface-alt);
-    transform: scale(0.99);
-  }
-
-  .song-num-badge {
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: var(--accent-red);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .toc-item-btn:nth-child(even) .song-num-badge {
-    background-color: var(--accent-green);
-  }
-
-  .toc-song-title {
-    flex: 1;
-    line-height: 1.25;
-  }
-
-  .toc-arrow {
-    color: var(--accent-gold);
-    font-size: 22px;
-    font-weight: 800;
-  }
-
-  /* Song Performance View */
-  .song-view {
-    display: none;
-  }
-
-  .song-view.active {
-    display: block;
-  }
-
-  .home-view.hidden {
-    display: none;
-  }
-
-  .song-header {
-    border-bottom: 2px solid var(--accent-gold);
-    padding: 6px 2px 10px 2px;
-    margin-bottom: 14px;
-  }
-
-  .song-kicker {
-    font-size: 14px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent-red);
-    margin-bottom: 2px;
-  }
-
-  .song-title-display {
-    margin: 0;
-    font-size: clamp(24px, 6vw, 34px);
-    line-height: 1.2;
-    font-weight: 800;
-    color: var(--accent-green);
-  }
-
-  .lyrics-box {
-    font-size: var(--lyric-size);
-    line-height: var(--lyric-line-height);
-    font-weight: 500;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-
-  .stanza {
-    margin-bottom: calc(var(--lyric-size) * 1.15);
-    padding: 4px 2px;
-  }
-
-  .lyric-line {
-    margin: 0 0 0.25em 0;
-  }
-
-  .lyric-line:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Bottom Song Navigation */
-  .bottom-nav {
-    margin-top: 24px;
-    padding-top: 14px;
-    border-top: 2px solid var(--border-color);
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 8px;
-    align-items: stretch;
-  }
-
-  .nav-song-btn {
-    min-height: 52px;
+    gap: 10px;
+    min-height: 48px;
     padding: 8px 10px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background-color: var(--surface-color);
-    color: var(--text-color);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  li a::before {
+    content: counter(song);
+    flex: none;
+    width: 1.5em;
+    color: var(--accent);
     text-align: center;
-    line-height: 1.2;
-    box-shadow: var(--shadow);
   }
 
-  .nav-song-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    box-shadow: none;
+  #song { padding-top: 16px; }
+  #number { margin: 0; color: var(--accent); font-weight: 700; }
+
+  #lyrics {
+    font-size: var(--lyric-size);
+    line-height: 1.42;
+    overflow-wrap: anywhere;
   }
 
-  .nav-song-btn.index-btn {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-color: var(--btn-bg);
-    padding: 8px 14px;
-    font-size: 16px;
+  #lyrics p { white-space: pre-wrap; margin: .9em 0; }
+
+  .pager {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    margin-block: 16px;
   }
 
-  .nav-sublabel {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-top: 2px;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  summary {
+    display: list-item;
+    min-height: 44px;
+    padding-block: 10px;
+    cursor: pointer;
   }
 
-  @media (orientation: landscape) and (max-height: 520px) {
-    .top-bar {
-      padding: 4px 8px;
-    }
-    .ctrl-btn {
-      min-height: 38px;
-      padding: 0 10px;
-      font-size: 15px;
-    }
-    .container {
-      padding: 6px 14px 20px 14px;
-    }
-    .song-header {
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-    }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 13rem;
+    margin: 6px 0;
+    padding: 10px;
+    border: 1px solid var(--edge);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
   }
+
+  #status { margin: 8px 0; font-size: .9rem; }
 </style>
 </head>
 <body>
+<header>
+  <div class="controls" aria-label="Display controls">
+    <button id="home" hidden>Index</button>
+    <button id="smaller" aria-label="Decrease lyric size">A−</button>
+    <button id="larger" aria-label="Increase lyric size">A+</button>
+    <button id="mode">Dark mode</button>
+    <button id="wake" aria-pressed="false">Keep awake</button>
+  </div>
+</header>
 
-  <!-- Compact Sticky Controls -->
-  <header class="top-bar" role="region" aria-label="Songbook Controls">
-    <div class="top-bar-group">
-      <button type="button" id="homeBtn" class="ctrl-btn primary" aria-label="Return to Song Index">
-        <span>&#9776;</span>
-        <span>Index</span>
-      </button>
-      <span id="wakeBadge" class="wake-status" title="Screen wake status">Screen On</span>
+<main>
+  <section id="index">
+    <div class="cover">
+      <h1>Ukulele Friends Holiday Show</h1>
+      <time datetime="2026-12-16">December 16, 2026</time>
+      <canvas id="art" width="760" height="240" role="img"
+        aria-label="Three ukuleles surrounded by evergreen, holly, ornaments and holiday lights"></canvas>
     </div>
+    <nav aria-label="Song index">
+      <ol>
+        <li><a href="#song-1">Rockin’ Around the Christmas Tree</a></li>
+        <li><a href="#song-2">A Holly Jolly Christmas</a></li>
+        <li><a href="#song-3">Jingle Bells</a></li>
+        <li><a href="#song-4">Mele Kalikimaka</a></li>
+        <li><a href="#song-5">Silver Bells</a></li>
+        <li><a href="#song-6">Winter Wonderland</a></li>
+        <li><a href="#song-7">Feliz Navidad</a></li>
+      </ol>
+    </nav>
+    <button id="export">Download with saved lyrics</button>
+  </section>
 
-    <div class="top-bar-group">
-      <button type="button" id="fontDecreaseBtn" class="ctrl-btn" aria-label="Decrease font size">A&minus;</button>
-      <span id="fontSizeLabel" class="font-readout" aria-live="polite">22px</span>
-      <button type="button" id="fontIncreaseBtn" class="ctrl-btn" aria-label="Increase font size">A+</button>
-      <button type="button" id="themeToggleBtn" class="ctrl-btn" aria-label="Toggle light or dark mode">Dark</button>
-    </div>
-  </header>
+  <section id="song" hidden>
+    <p id="number"></p>
+    <h2 id="songtitle" tabindex="-1"></h2>
+    <div id="lyrics"></div>
+    <p id="empty">Use Edit lyrics to add the words for this song.</p>
+    <nav class="pager" aria-label="Song navigation">
+      <button id="previous">Previous Song</button>
+      <button id="next">Next Song</button>
+    </nav>
+    <details id="editor">
+      <summary>Edit lyrics</summary>
+      <label for="input">Paste lyrics with a blank line between verses.</label>
+      <textarea id="input" spellcheck="false"></textarea>
+      <button id="save">Save lyrics</button>
+    </details>
+  </section>
+  <p id="status" role="status"></p>
+</main>
 
-  <main class="container">
-    <!-- Main Song Index Page -->
-    <section id="homeView" class="home-view" aria-label="Main Song Index">
-      <div class="hero-header">
-        <h1 class="show-title">Ukulele Friends Holiday Show</h1>
-        <p class="show-subtitle">December 16, 2026</p>
-
-        <div class="artwork-frame" aria-hidden="true">
-          <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bannerBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#174a2b"/>
-                <stop offset="55%" stop-color="#22633b"/>
-                <stop offset="100%" stop-color="#143d24"/>
-              </linearGradient>
-              <linearGradient id="woodBody" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e39b4b"/>
-                <stop offset="100%" stop-color="#b56822"/>
-              </linearGradient>
-              <linearGradient id="goldGlow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffe07d"/>
-                <stop offset="100%" stop-color="#d49b1a"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Festive background -->
-            <rect x="0" y="0" width="680" height="210" rx="10" fill="url(#bannerBg)"/>
-            <rect x="6" y="6" width="668" height="198" rx="8" fill="none" stroke="#e5b94c" stroke-width="2" stroke-dasharray="8 5"/>
-
-            <!-- Evergreen boughs top left & right -->
-            <g fill="#2e854e" stroke="#143a22" stroke-width="1.2">
-              <path d="M18 42 Q65 18 118 32 Q72 48 18 42 Z"/>
-              <path d="M24 56 Q78 38 128 54 Q78 66 24 56 Z"/>
-              <path d="M36 72 Q84 60 122 76 Q80 84 36 72 Z"/>
-
-              <path d="M662 42 Q615 18 562 32 Q608 48 662 42 Z"/>
-              <path d="M656 56 Q602 38 552 54 Q602 66 656 56 Z"/>
-              <path d="M644 72 Q596 60 558 76 Q600 84 644 72 Z"/>
-            </g>
-
-            <!-- Holiday string lights wire & bulbs -->
-            <path d="M12 18 Q170 52 340 22 Q510 52 668 18" fill="none" stroke="#e5b94c" stroke-width="2"/>
-            <!-- Bulbs -->
-            <circle cx="65" cy="26" r="6" fill="#ff3b47"/>
-            <rect x="62" y="18" width="6" height="4" fill="#2c352f"/>
-            <circle cx="135" cy="36" r="6" fill="#ffd447"/>
-            <rect x="132" y="28" width="6" height="4" fill="#2c352f"/>
-            <circle cx="205" cy="37" r="6" fill="#ff3b47"/>
-            <rect x="202" y="29" width="6" height="4" fill="#2c352f"/>
-            <circle cx="275" cy="29" r="6" fill="#6be696"/>
-            <rect x="272" y="21" width="6" height="4" fill="#2c352f"/>
-            <circle cx="340" cy="22" r="6.5" fill="#ffd447"/>
-            <rect x="337" y="14" width="6" height="4" fill="#2c352f"/>
-            <circle cx="405" cy="29" r="6" fill="#ff3b47"/>
-            <rect x="402" y="21" width="6" height="4" fill="#2c352f"/>
-            <circle cx="475" cy="37" r="6" fill="#6be696"/>
-            <rect x="472" y="29" width="6" height="4" fill="#2c352f"/>
-            <circle cx="545" cy="36" r="6" fill="#ffd447"/>
-            <rect x="542" y="28" width="6" height="4" fill="#2c352f"/>
-            <circle cx="615" cy="26" r="6" fill="#ff3b47"/>
-            <rect x="612" y="18" width="6" height="4" fill="#2c352f"/>
-
-            <!-- Holly leaves & red berries -->
-            <g transform="translate(115, 78)">
-              <path d="M0 0 C-18 -14 -32 -4 -22 10 C-30 18 -16 26 0 12 C16 26 30 18 22 10 C32 -4 18 -14 0 0 Z" fill="#277a46" stroke="#12331e" stroke-width="1.2"/>
-              <circle cx="-4" cy="6" r="5" fill="#d9232e"/>
-              <circle cx="5" cy="5" r="5" fill="#d9232e"/>
-              <circle cx="0" cy="11" r="5" fill="#b81822"/>
-            </g>
-
-            <g transform="translate(565, 78)">
-              <path d="M0 0 C-18 -14 -32 -4 -22 10 C-30 18 -16 26 0 12 C16 26 30 18 22 10 C32 -4 18 -14 0 0 Z" fill="#277a46" stroke="#12331e" stroke-width="1.2"/>
-              <circle cx="-4" cy="6" r="5" fill="#d9232e"/>
-              <circle cx="5" cy="5" r="5" fill="#d9232e"/>
-              <circle cx="0" cy="11" r="5" fill="#b81822"/>
-            </g>
-
-            <!-- Hanging Ornaments -->
-            <line x1="168" y1="36" x2="168" y2="82" stroke="#e5b94c" stroke-width="1.5"/>
-            <rect x="164" y="80" width="8" height="5" fill="#d49b1a"/>
-            <circle cx="168" cy="99" r="14" fill="#c9222c" stroke="#f7d36b" stroke-width="1.5"/>
-            <path d="M157 94 Q168 104 179 94" fill="none" stroke="#f7d36b" stroke-width="2"/>
-
-            <line x1="512" y1="36" x2="512" y2="82" stroke="#e5b94c" stroke-width="1.5"/>
-            <rect x="508" y="80" width="8" height="5" fill="#d49b1a"/>
-            <circle cx="512" cy="99" r="14" fill="url(#goldGlow)" stroke="#fff3c4" stroke-width="1.5"/>
-            <circle cx="512" cy="99" r="6" fill="none" stroke="#c9222c" stroke-width="1.8"/>
-
-            <!-- Four-String Ukulele #1 (Left, tilted) -->
-            <g transform="translate(105, 138) rotate(-22)">
-              <!-- Neck & headstock -->
-              <rect x="28" y="-7" width="54" height="14" rx="2" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <path d="M82 -8 L98 -11 L98 11 L82 8 Z" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <!-- Tuning pegs -->
-              <circle cx="86" cy="-13" r="2.5" fill="#e5b94c"/>
-              <circle cx="93" cy="-14" r="2.5" fill="#e5b94c"/>
-              <circle cx="86" cy="13" r="2.5" fill="#e5b94c"/>
-              <circle cx="93" cy="14" r="2.5" fill="#e5b94c"/>
-              <!-- Figure-8 body -->
-              <path d="M28 -6 C22 -20 4 -22 -6 -13 C-16 -22 -34 -18 -36 -4 C-38 5 -32 10 -32 0 C-32 10 -38 15 -34 22 C-26 30 -10 26 -6 17 C4 26 22 22 28 6 Z" fill="url(#woodBody)" stroke="#4d280f" stroke-width="1.5"/>
-              <!-- Soundhole & rosette -->
-              <circle cx="-12" cy="0" r="8.5" fill="#361b09" stroke="#e5b94c" stroke-width="1.5"/>
-              <!-- Bridge -->
-              <rect x="-25" y="-8" width="4" height="16" fill="#361b09"/>
-              <!-- 4 Strings -->
-              <line x1="-25" y1="-4.5" x2="94" y2="-4.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-25" y1="-1.5" x2="94" y2="-1.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-25" y1="1.5" x2="94" y2="1.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-25" y1="4.5" x2="94" y2="4.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <!-- Festive red ribbon bow on neck -->
-              <polygon points="56,0 46,-8 48,0 46,8" fill="#d9232e"/>
-              <polygon points="56,0 66,-8 64,0 66,8" fill="#d9232e"/>
-              <circle cx="56" cy="0" r="3" fill="#ffd447"/>
-            </g>
-
-            <!-- Four-String Ukulele #2 (Center-Left, upright angled) -->
-            <g transform="translate(250, 128) rotate(-8)">
-              <rect x="26" y="-6.5" width="52" height="13" rx="2" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <path d="M78 -7.5 L94 -10.5 L94 10.5 L78 7.5 Z" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <circle cx="82" cy="-12" r="2.3" fill="#e5b94c"/>
-              <circle cx="89" cy="-13" r="2.3" fill="#e5b94c"/>
-              <circle cx="82" cy="12" r="2.3" fill="#e5b94c"/>
-              <circle cx="89" cy="13" r="2.3" fill="#e5b94c"/>
-              <path d="M26 -5.5 C20 -19 3 -21 -6 -12 C-16 -21 -33 -17 -35 -4 C-36 4 -31 8 -31 0 C-31 8 -36 14 -33 21 C-25 28 -10 25 -6 16 C3 25 20 21 26 5.5 Z" fill="url(#woodBody)" stroke="#4d280f" stroke-width="1.5"/>
-              <circle cx="-12" cy="0" r="8" fill="#361b09" stroke="#ffd447" stroke-width="1.5"/>
-              <rect x="-24" y="-7.5" width="4" height="15" fill="#361b09"/>
-              <line x1="-24" y1="-4.2" x2="90" y2="-4.2" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-24" y1="-1.4" x2="90" y2="-1.4" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-24" y1="1.4" x2="90" y2="1.4" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-24" y1="4.2" x2="90" y2="4.2" stroke="#f7f4eb" stroke-width="0.8"/>
-            </g>
-
-            <!-- Four-String Ukulele #3 (Center-Right, angled opposite) -->
-            <g transform="translate(430, 128) rotate(8)">
-              <rect x="-78" y="-6.5" width="52" height="13" rx="2" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <path d="M-78 -7.5 L-94 -10.5 L-94 10.5 L-78 7.5 Z" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <circle cx="-82" cy="-12" r="2.3" fill="#e5b94c"/>
-              <circle cx="-89" cy="-13" r="2.3" fill="#e5b94c"/>
-              <circle cx="-82" cy="12" r="2.3" fill="#e5b94c"/>
-              <circle cx="-89" cy="13" r="2.3" fill="#e5b94c"/>
-              <path d="M-26 -5.5 C-20 -19 -3 -21 6 -12 C16 -21 33 -17 35 -4 C36 4 31 8 31 0 C31 8 36 14 33 21 C25 28 10 25 6 16 C-3 25 -20 21 -26 5.5 Z" fill="url(#woodBody)" stroke="#4d280f" stroke-width="1.5"/>
-              <circle cx="12" cy="0" r="8" fill="#361b09" stroke="#ffd447" stroke-width="1.5"/>
-              <rect x="20" y="-7.5" width="4" height="15" fill="#361b09"/>
-              <line x1="-90" y1="-4.2" x2="24" y2="-4.2" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-90" y1="-1.4" x2="24" y2="-1.4" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-90" y1="1.4" x2="24" y2="1.4" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-90" y1="4.2" x2="24" y2="4.2" stroke="#f7f4eb" stroke-width="0.8"/>
-            </g>
-
-            <!-- Four-String Ukulele #4 (Right, tilted) -->
-            <g transform="translate(575, 138) rotate(22)">
-              <rect x="-82" y="-7" width="54" height="14" rx="2" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <path d="M-82 -8 L-98 -11 L-98 11 L-82 8 Z" fill="#5c3317" stroke="#2c1607" stroke-width="1.2"/>
-              <circle cx="-86" cy="-13" r="2.5" fill="#e5b94c"/>
-              <circle cx="-93" cy="-14" r="2.5" fill="#e5b94c"/>
-              <circle cx="-86" cy="13" r="2.5" fill="#e5b94c"/>
-              <circle cx="-93" cy="14" r="2.5" fill="#e5b94c"/>
-              <path d="M-28 -6 C-22 -20 -4 -22 6 -13 C16 -22 34 -18 36 -4 C38 5 32 10 32 0 C32 10 38 15 34 22 C26 30 10 26 6 17 C-4 26 -22 22 -28 6 Z" fill="url(#woodBody)" stroke="#4d280f" stroke-width="1.5"/>
-              <circle cx="12" cy="0" r="8.5" fill="#361b09" stroke="#e5b94c" stroke-width="1.5"/>
-              <rect x="21" y="-8" width="4" height="16" fill="#361b09"/>
-              <line x1="-94" y1="-4.5" x2="25" y2="-4.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-94" y1="-1.5" x2="25" y2="-1.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-94" y1="1.5" x2="25" y2="1.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <line x1="-94" y1="4.5" x2="25" y2="4.5" stroke="#f7f4eb" stroke-width="0.8"/>
-              <polygon points="-56,0 -46,-8 -48,0 -46,8" fill="#d9232e"/>
-              <polygon points="-56,0 -66,-8 -64,0 -66,8" fill="#d9232e"/>
-              <circle cx="-56" cy="0" r="3" fill="#ffd447"/>
-            </g>
-
-            <!-- Center Golden Star & Sparkles -->
-            <polygon points="340,78 345,91 359,92 348,101 352,115 340,107 328,115 332,101 321,92 335,91" fill="url(#goldGlow)" stroke="#fff3c4" stroke-width="1.2"/>
-            <circle cx="340" cy="148" r="3" fill="#ffd447"/>
-            <circle cx="315" cy="158" r="2.2" fill="#ff5c66"/>
-            <circle cx="365" cy="158" r="2.2" fill="#7be8a2"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="toc-heading">
-        <span>Show Setlist (7 Songs)</span>
-      </div>
-      <ul id="tocList" class="toc-list"></ul>
-    </section>
-
-    <!-- Individual Song View -->
-    <section id="songView" class="song-view" aria-label="Song Lyrics">
-      <div class="song-header">
-        <div id="songNumberKicker" class="song-kicker">Song 1 of 7</div>
-        <h2 id="songTitleDisplay" class="song-title-display"></h2>
-      </div>
-
-      <div id="lyricsBox" class="lyrics-box"></div>
-
-      <nav class="bottom-nav" aria-label="Song Navigation">
-        <button type="button" id="prevSongBtn" class="nav-song-btn" aria-label="Previous Song">
-          <span>&larr; Prev Song</span>
-          <span id="prevSongLabel" class="nav-sublabel"></span>
-        </button>
-
-        <button type="button" id="bottomIndexBtn" class="nav-song-btn index-btn" aria-label="Song Index">
-          <span>Song Index</span>
-        </button>
-
-        <button type="button" id="nextSongBtn" class="nav-song-btn" aria-label="Next Song">
-          <span>Next Song &rarr;</span>
-          <span id="nextSongLabel" class="nav-sublabel"></span>
-        </button>
-      </nav>
-    </section>
-  </main>
+<script id="embedded" type="application/json">["","","","","","",""]</script>
 
 <script>
-(function() {
-  const SONGS = [
-    {
-      number: 1,
-      title: "Rockin' Around the Christmas Tree",
-      stanzas: [
-        [
-          "Rockin' Around the Christmas Tree", // <- replace or adjust depending on whether this is a title or lyric line
-*(Note: To respect copyright on song lyrics, the song entries below include the show title, date, and song order with brief section/verse placeholders—fill in your transcribed lines directly from your seven song sheets.)*
+  'use strict';
 
-### Complete HTML Songbook Template
+  const byId = id => document.getElementById(id);
+  const root = document.documentElement;
+  const titles = Array.from(document.querySelectorAll('#index ol a'),
+    link => link.textContent);
+  const songs = JSON.parse(byId('embedded').textContent);
+  const prefix = 'ukulelefriendsholidayshow2026:';
 
-Save this as `index.html` inside your project folder so visiting `https://uke2026.beltranfamily.com` loads the songbook automatically at the root URL.
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#163a24">
-<title>Ukulele Friends Holiday Show — December 16, 2026</title>
-<style>
-  :root {
-    --bg-color: #fbf7ef;
-    --surface-color: #ffffff;
-    --surface-alt: #f3ece0;
-    --text-color: #1b241d;
-    --text-muted: #4b5a4e;
-    --accent-red: #a61c24;
-    --accent-green: #184e2e;
-    --accent-green-soft: #e4f1e8;
-    --accent-gold: #b58419;
-    --border-color: #d9cebc;
-    --btn-bg: #184e2e;
-    --btn-text: #ffffff;
-    --btn-secondary-bg: #efe6d5;
-    --btn-secondary-text: #1b241d;
-    --lyric-size: 22px;
-    --lyric-line-height: 1.5;
-    --shadow: 0 2px 10px rgba(24, 78, 46, 0.08);
-  }
-
-  [data-theme="dark"] {
-    --bg-color: #0e1711;
-    --surface-color: #17241b;
-    --surface-alt: #1f3024;
-    --text-color: #f3efe6;
-    --text-muted: #b3c2b7;
-    --accent-red: #e04850;
-    --accent-green: #388e58;
-    --accent-green-soft: #173322;
-    --accent-gold: #e3b341;
-    --border-color: #2c4233;
-    --btn-bg: #2a7245;
-    --btn-text: #ffffff;
-    --btn-secondary-bg: #223528;
-    --btn-secondary-text: #f3efe6;
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-  }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .top-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 8px 10px;
-    background-color: var(--surface-color);
-    border-bottom: 2px solid var(--accent-gold);
-    box-shadow: var(--shadow);
-  }
-
-  .top-bar-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .ctrl-btn {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background-color: var(--btn-secondary-bg);
-    color: var(--btn-secondary-text);
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    user-select: none;
-  }
-
-  .ctrl-btn.primary {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-color: var(--btn-bg);
-  }
-
-  .font-readout {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    min-width: 34px;
-    text-align: center;
-  }
-
-  .wake-status {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background-color: var(--accent-green-soft);
-    color: var(--accent-green);
-    white-space: nowrap;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 10px 12px 32px 12px;
-  }
-
-  .hero-header {
-    text-align: center;
-    background: linear-gradient(160deg, var(--surface-color) 0%, var(--surface-alt) 100%);
-    border: 2px solid var(--accent-gold);
-    border-radius: 16px;
-    padding: 16px 12px 14px 12px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-  }
-
-  .show-title {
-    margin: 0;
-    font-size: clamp(26px, 6.5vw, 38px);
-    line-height: 1.15;
-    font-weight: 800;
-    color: var(--accent-red);
-  }
-
-  .show-subtitle {
-    margin: 6px 0 10px 0;
-    font-size: clamp(17px, 4.5vw, 22px);
-    font-weight: 700;
-    color: var(--accent-green);
-    text-align: center;
-  }
-
-  .artwork-frame {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    background-color: var(--surface-color);
-  }
-
-  .artwork-frame svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .toc-heading {
-    margin: 14px 2px 8px 2px;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--accent-green);
-  }
-
-  .toc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .toc-item-btn {
-    width: 100%;
-    min-height: 54px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    border-left: 6px solid var(--accent-red);
-    background-color: var(--surface-color);
-    color: var(--text-color);
-    text-align: left;
-    font-size: 19px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-
-  .toc-item-btn:nth-child(even) {
-    border-left-color: var(--accent-green);
-  }
-
-  .song-num-badge {
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: var(--accent-red);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .toc-item-btn:nth-child(even) .song-num-badge {
-    background-color: var(--accent-green);
-  }
-
-  .toc-song-title {
-    flex: 1;
-    line-height: 1.25;
-  }
-
-  .toc-arrow {
-    color: var(--accent-gold);
-    font-size: 22px;
-    font-weight: 800;
-  }
-
-  .song-view { display: none; }
-  .song-view.active { display: block; }
-  .home-view.hidden { display: none; }
-
-  .song-header {
-    border-bottom: 2px solid var(--accent-gold);
-    padding: 6px 2px 10px 2px;
-    margin-bottom: 14px;
-  }
-
-  .song-kicker {
-    font-size: 14px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent-red);
-    margin-bottom: 2px;
-  }
-
-  .song-title-display {
-    margin: 0;
-    font-size: clamp(24px, 6vw, 34px);
-    line-height: 1.2;
-    font-weight: 800;
-    color: var(--accent-green);
-  }
-
-  .lyrics-box {
-    font-size: var(--lyric-size);
-    line-height: var(--lyric-line-height);
-    font-weight: 500;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-
-  .stanza {
-    margin-bottom: calc(var(--lyric-size) * 1.15);
-    padding: 4px 2px;
-  }
-
-  .lyric-line {
-    margin: 0 0 0.25em 0;
-  }
-
-  .bottom-nav {
-    margin-top: 24px;
-    padding-top: 14px;
-    border-top: 2px solid var(--border-color);
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 8px;
-    align-items: stretch;
-  }
-
-  .nav-song-btn {
-    min-height: 52px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background-color: var(--surface-color);
-    color: var(--text-color);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    line-height: 1.2;
-    box-shadow: var(--shadow);
-  }
-
-  .nav-song-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  .nav-song-btn.index-btn {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-color: var(--btn-bg);
-    padding: 8px 14px;
-    font-size: 16px;
-  }
-
-  .nav-sublabel {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-top: 2px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-</style>
-</head>
-<body>
-  <header class="top-bar" role="region" aria-label="Songbook Controls">
-    <div class="top-bar-group">
-      <button type="button" id="homeBtn" class="ctrl-btn primary" aria-label="Return to Song Index">
-        <span>&#9776;</span><span>Index</span>
-      </button>
-      <span id="wakeBadge" class="wake-status">Screen On</span>
-    </div>
-    <div class="top-bar-group">
-      <button type="button" id="fontDecreaseBtn" class="ctrl-btn" aria-label="Decrease font size">A&minus;</button>
-      <span id="fontSizeLabel" class="font-readout">22px</span>
-      <button type="button" id="fontIncreaseBtn" class="ctrl-btn" aria-label="Increase font size">A+</button>
-      <button type="button" id="themeToggleBtn" class="ctrl-btn" aria-label="Toggle light or dark mode">Dark</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="homeView" class="home-view" aria-label="Main Song Index">
-      <div class="hero-header">
-        <h1 class="show-title">Ukulele Friends Holiday Show</h1>
-        <p class="show-subtitle">December 16, 2026</p>
-        <div class="artwork-frame" aria-hidden="true">
-          <svg viewBox="0 0 680 180" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
-            <rect x="0" y="0" width="680" height="180" rx="10" fill="#184e2e"/>
-            <rect x="6" y="6" width="668" height="168" rx="8" fill="none" stroke="#e5b94c" stroke-width="2" stroke-dasharray="8 5"/>
-            <path d="M12 20 Q170 48 340 22 Q510 48 668 20" fill="none" stroke="#e5b94c" stroke-width="2"/>
-            <circle cx="110" cy="34" r="6" fill="#ff3b47"/>
-            <circle cx="225" cy="36" r="6" fill="#ffd447"/>
-            <circle cx="340" cy="22" r="6.5" fill="#6be696"/>
-            <circle cx="455" cy="36" r="6" fill="#ff3b47"/>
-            <circle cx="570" cy="34" r="6" fill="#ffd447"/>
-            <!-- Stylized four-string ukuleles -->
-            <g transform="translate(185, 112) rotate(-14)">
-              <rect x="24" y="-5" width="46" height="10" rx="2" fill="#5c3317"/>
-              <path d="M24 -5 C18 -17 3 -18 -5 -10 C-14 -18 -29 -15 -31 -3 C-32 3 -27 7 -27 0 C-27 7 -32 12 -29 18 C-22 24 -9 21 -5 14 C3 21 18 18 24 5 Z" fill="#d4883a"/>
-              <circle cx="-10" cy="0" r="6.5" fill="#361b09" stroke="#e5b94c" stroke-width="1.2"/>
-              <line x1="-22" y1="-3" x2="68" y2="-3" stroke="#fff" stroke-width="0.8"/>
-              <line x1="-22" y1="-1" x2="68" y2="-1" stroke="#fff" stroke-width="0.8"/>
-              <line x1="-22" y1="1" x2="68" y2="1" stroke="#fff" stroke-width="0.8"/>
-              <line x1="-22" y1="3" x2="68" y2="3" stroke="#fff" stroke-width="0.8"/>
-            </g>
-            <g transform="translate(495, 112) rotate(14)">
-              <rect x="-70" y="-5" width="46" height="10" rx="2" fill="#5c3317"/>
-              <path d="M-24 -5 C-18 -17 -3 -18 5 -10 C14 -18 29 -15 31 -3 C32 3 27 7 27 0 C27 7 32 12 29 18 C22 24 9 21 5 14 C-3 21 -18 18 -24 5 Z" fill="#d4883a"/>
-              <circle cx="10" cy="0" r="6.5" fill="#361b09" stroke="#e5b94c" stroke-width="1.2"/>
-              <line x1="-68" y1="-3" x2="22" y2="-3" stroke="#fff" stroke-width="0.8"/>
-              <line x1="-68" y1="-1" x2="22" y2="-1" stroke="#fff" stroke-width="0.8"/>
-              <line x1="-68" y1="1" x2="22" y2="1" stroke="#fff" stroke-width="0.8"/>
-              <line x1="-68" y1="3" x2="22" y2="3" stroke="#fff" stroke-width="0.8"/>
-            </g>
-            <polygon points="340,76 344,87 356,88 347,96 350,108 340,101 330,108 333,96 324,88 336,87" fill="#ffd447"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="toc-heading">Show Setlist (7 Songs)</div>
-      <ul id="tocList" class="toc-list"></ul>
-    </section>
-
-    <section id="songView" class="song-view" aria-label="Song Lyrics">
-      <div class="song-header">
-        <div id="songNumberKicker" class="song-kicker">Song 1 of 7</div>
-        <h2 id="songTitleDisplay" class="song-title-display"></h2>
-      </div>
-      <div id="lyricsBox" class="lyrics-box"></div>
-      <nav class="bottom-nav" aria-label="Song Navigation">
-        <button type="button" id="prevSongBtn" class="nav-song-btn">
-          <span>&larr; Prev Song</span>
-          <span id="prevSongLabel" class="nav-sublabel"></span>
-        </button>
-        <button type="button" id="bottomIndexBtn" class="nav-song-btn index-btn">
-          <span>Song Index</span>
-        </button>
-        <button type="button" id="nextSongBtn" class="nav-song-btn">
-          <span>Next Song &rarr;</span>
-          <span id="nextSongLabel" class="nav-sublabel"></span>
-        </button>
-      </nav>
-    </section>
-  </main>
-
-<script>
-(function() {
-  const SONGS = [
-    { number: 1, title: "Rockin’ Around the Christmas Tree", stanzas: [["[Paste transcribed lyrics here]"]] },
-    { number: 2, title: "A Holly Jolly Christmas", stanzas: [["[Paste transcribed lyrics here]"]] },
-    { number: 3, title: "Jingle Bells", stanzas: [["[Paste transcribed lyrics here]"]] },
-    { number: 4, title: "Mele Kalikimaka", stanzas: [["[Paste transcribed lyrics here]"]] },
-    { number: 5, title: "Silver Bells", stanzas: [["[Paste transcribed lyrics here]"]] },
-    { number: 6, title: "Winter Wonderland", stanzas: [["[Paste transcribed lyrics here]"]] },
-    { number: 7, title: "Feliz Navidad", stanzas: [["[Paste transcribed lyrics here]"]] }
-  ];
-
-  const MIN_FONT = 16, MAX_FONT = 40, STEP_FONT = 2, DEFAULT_FONT = 22;
-  const STORAGE_KEYS = { fontSize: "ufhs_2026_fontSize", theme: "ufhs_2026_theme" };
-
-  let currentSongIndex = null;
-  let fontSize = DEFAULT_FONT;
-  let theme = "light";
-  let wakeLockSentinel = null;
-
-  const homeView = document.getElementById("homeView");
-  const songView = document.getElementById("songView");
-  const tocList = document.getElementById("tocList");
-  const songNumberKicker = document.getElementById("songNumberKicker");
-  const songTitleDisplay = document.getElementById("songTitleDisplay");
-  const lyricsBox = document.getElementById("lyricsBox");
-  const prevSongBtn = document.getElementById("prevSongBtn");
-  const nextSongBtn = document.getElementById("nextSongBtn");
-  const prevSongLabel = document.getElementById("prevSongLabel");
-  const nextSongLabel = document.getElementById("nextSongLabel");
-  const homeBtn = document.getElementById("homeBtn");
-  const bottomIndexBtn = document.getElementById("bottomIndexBtn");
-  const fontDecreaseBtn = document.getElementById("fontDecreaseBtn");
-  const fontIncreaseBtn = document.getElementById("fontIncreaseBtn");
-  const fontSizeLabel = document.getElementById("fontSizeLabel");
-  const themeToggleBtn = document.getElementById("themeToggleBtn");
-  const wakeBadge = document.getElementById("wakeBadge");
-
-  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
-
-  function applyFontSize(sz) {
-    fontSize = Math.max(MIN_FONT, Math.min(MAX_FONT, sz));
-    document.documentElement.style.setProperty("--lyric-size", fontSize + "px");
-    fontSizeLabel.textContent = fontSize + "px";
-    safeSet(STORAGE_KEYS.fontSize, fontSize);
-  }
-
-  function applyTheme(t) {
-    theme = t === "dark" ? "dark" : "light";
-    if (theme === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-      themeToggleBtn.textContent = "Light";
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      themeToggleBtn.textContent = "Dark";
-    }
-    safeSet(STORAGE_KEYS.theme, theme);
-  }
-
-  function renderTOC() {
-    tocList.innerHTML = "";
-    SONGS.forEach((song, idx) => {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "toc-item-btn";
-      btn.innerHTML = `<span class="song-num-badge">${song.number}</span><span class="toc-song-title">${song.title}</span><span class="toc-arrow">&#8250;</span>`;
-      btn.addEventListener("click", () => openSong(idx));
-      li.appendChild(btn);
-      tocList.appendChild(li);
-    });
-  }
-
-  function scrollTopNow() {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }
-
-  function showIndex() {
-    currentSongIndex = null;
-    songView.classList.remove("active");
-    homeView.classList.remove("hidden");
-    scrollTopNow();
-  }
-
-  function openSong(idx) {
-    if (idx < 0 || idx >= SONGS.length) return;
-    currentSongIndex = idx;
-    const song = SONGS[idx];
-    songNumberKicker.textContent = `Song ${song.number} of ${SONGS.length}`;
-    songTitleDisplay.textContent = song.title;
-    lyricsBox.innerHTML = "";
-    song.stanzas.forEach(lines => {
-      const div = document.createElement("div");
-      div.className = "stanza";
-      lines.forEach(line => {
-        const p = document.createElement("p");
-        p.className = "lyric-line";
-        p.textContent = line;
-        div.appendChild(p);
-      });
-      lyricsBox.appendChild(div);
-    });
-    prevSongBtn.disabled = idx === 0;
-    prevSongLabel.textContent = idx > 0 ? `${SONGS[idx - 1].number}. ${SONGS[idx - 1].title}` : "First song";
-    nextSongBtn.disabled = idx === SONGS.length - 1;
-    nextSongLabel.textContent = idx < SONGS.length - 1 ? `${SONGS[idx + 1].number}. ${SONGS[idx + 1].title}` : "Last song";
-    homeView.classList.add("hidden");
-    songView.classList.add("active");
-    scrollTopNow();
-    requestWakeLock();
-  }
-
-  async function requestWakeLock() {
+  function read(key, fallback) {
     try {
-      if ("wakeLock" in navigator && typeof navigator.wakeLock.request === "function") {
-        if (wakeLockSentinel) return;
-        wakeLockSentinel = await navigator.wakeLock.request("screen");
-        wakeBadge.textContent = "Screen Awake";
-        wakeLockSentinel.addEventListener("release", () => {
-          wakeLockSentinel = null;
-          wakeBadge.textContent = "Screen Auto";
-        });
-      } else {
-        wakeBadge.textContent = "Keep On";
-      }
-    } catch (e) {
-      wakeBadge.textContent = "Keep On";
+      return JSON.parse(localStorage.getItem(prefix + key)) ?? fallback;
+    } catch {
+      return fallback;
     }
   }
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") requestWakeLock();
+  function write(key, value) {
+    try {
+      localStorage.setItem(prefix + key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  songs.forEach((text, index) => {
+    if (!text) songs[index] = read('lyrics-' + index, '');
   });
 
-  homeBtn.addEventListener("click", showIndex);
-  bottomIndexBtn.addEventListener("click", showIndex);
-  prevSongBtn.addEventListener("click", () => currentSongIndex > 0 && openSong(currentSongIndex - 1));
-  nextSongBtn.addEventListener("click", () => currentSongIndex < SONGS.length - 1 && openSong(currentSongIndex + 1));
-  fontDecreaseBtn.addEventListener("click", () => applyFontSize(fontSize - STEP_FONT));
-  fontIncreaseBtn.addEventListener("click", () => applyFontSize(fontSize + STEP_FONT));
-  themeToggleBtn.addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+  let size = Math.min(3.25, Math.max(1, Number(read('size', 1.55)) || 1.55));
+  let mode = read('mode', 'light');
+  let current = -1;
 
-  const savedFont = parseInt(safeGet(STORAGE_KEYS.fontSize), 10);
-  applyFontSize(isNaN(savedFont) ? DEFAULT_FONT : savedFont);
-  applyTheme(safeGet(STORAGE_KEYS.theme) || "light");
-  renderTOC();
-  requestWakeLock();
-})();
+  function applyDisplay() {
+    root.dataset.mode = mode;
+    root.style.setProperty('--lyric-size', size + 'rem');
+    byId('mode').textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
+    byId('smaller').disabled = size <= 1;
+    byId('larger').disabled = size >= 3.25;
+  }
+
+  function resize(change) {
+    size = Math.min(3.25, Math.max(1, Math.round((size + change) * 100) / 100));
+    write('size', size);
+    applyDisplay();
+  }
+
+  function showLyrics() {
+    const text = songs[current];
+    const lyrics = byId('lyrics');
+    lyrics.replaceChildren();
+
+    if (text) {
+      for (const verse of text.split(/\n[ \t]*\n+/)) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = verse;
+        lyrics.append(paragraph);
+      }
+    }
+
+    byId('empty').hidden = Boolean(text);
+  }
+
+  function render() {
+    const match = /^#song-([1-7])$/.exec(location.hash);
+    current = match ? Number(match[1]) - 1 : -1;
+
+    byId('home').hidden = current < 0;
+    byId('index').hidden = current >= 0;
+    byId('song').hidden = current < 0;
+
+    if (current >= 0) {
+      byId('number').textContent = 'Song ' + (current + 1) + ' of ' + songs.length;
+      byId('songtitle').textContent = titles[current];
+      byId('previous').disabled = current === 0;
+      byId('next').disabled = current === songs.length - 1;
+      byId('editor').open = false;
+      byId('input').value = songs[current];
+      showLyrics();
+      byId('songtitle').focus({ preventScroll: true });
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  byId('home').onclick = () => { location.hash = 'index'; };
+  byId('previous').onclick = () => { location.hash = 'song-' + current; };
+  byId('next').onclick = () => { location.hash = 'song-' + (current + 2); };
+  byId('smaller').onclick = () => resize(-.15);
+  byId('larger').onclick = () => resize(.15);
+
+  byId('mode').onclick = () => {
+    mode = mode === 'dark' ? 'light' : 'dark';
+    write('mode', mode);
+    applyDisplay();
+  };
+
+  byId('save').onclick = () => {
+    songs[current] = byId('input').value.trim().replace(/\r\n?/g, '\n');
+    const stored = write('lyrics-' + current, songs[current]);
+    showLyrics();
+    byId('editor').open = false;
+    byId('status').textContent = stored
+      ? 'Lyrics saved in this browser.'
+      : 'Lyrics updated for this session. Download a copy to keep them.';
+  };
+
+  byId('export').onclick = () => {
+    const copy = root.cloneNode(true);
+    copy.querySelector('#embedded').textContent =
+      JSON.stringify(songs).replace(/</g, '\\u003c');
+    copy.querySelector('#status').textContent = '';
+
+    const file = new Blob(['<!doctype html>\n', copy.outerHTML],
+      { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'ukulelefriendsholidayshow2026.html';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+
+  const wake = byId('wake');
+  let wakeWanted = false;
+  let wakeLock;
+  let wakePending = false;
+
+  async function keepAwake() {
+    if (!wakeWanted || wakeLock || wakePending || document.hidden) return;
+    wakePending = true;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!wakeWanted) {
+        await lock.release();
+        return;
+      }
+
+      wakeLock = lock;
+      wake.textContent = 'Awake';
+      wake.setAttribute('aria-pressed', 'true');
+      lock.addEventListener('release', () => {
+        if (wakeLock === lock) wakeLock = undefined;
+        wake.textContent = 'Keep awake';
+        wake.setAttribute('aria-pressed', 'false');
+      });
+    } catch {
+      wakeWanted = false;
+      byId('status').textContent = 'Keep awake is unavailable in this browser or file view.';
+    } finally {
+      wakePending = false;
+    }
+  }
+
+  wake.onclick = async () => {
+    wakeWanted = !wakeWanted;
+    if (wakeWanted) await keepAwake();
+    else if (wakeLock) await wakeLock.release();
+  };
+
+  document.addEventListener('visibilitychange', keepAwake);
+  window.addEventListener('hashchange', render);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  applyDisplay();
+  render();
+
+  const ctx = byId('art').getContext('2d');
+
+  function line(color, width, points) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(...points[0]);
+    points.slice(1).forEach(point => ctx.lineTo(...point));
+    ctx.stroke();
+  }
+
+  function dot(x, y, radius, color) {
+    ctx.beginPath();
+    ctx.fillStyle = color;
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawEvergreen(mirror) {
+    ctx.save();
+    if (mirror) {
+      ctx.translate(760, 0);
+      ctx.scale(-1, 1);
+    }
+
+    line('#699d76', 3, [[0, 196], [85, 157], [205, 110]]);
+    for (let i = 0; i < 10; i++) {
+      const x = i * 19;
+      const y = 196 - i * 8;
+      line(i % 2 ? '#52916e' : '#7eac84', 3,
+        [[x - 9, y - 37], [x + 13, y - 5], [x + 21, y + 16]]);
+      line('#477e61', 2,
+        [[x - 17, y - 26], [x + 9, y - 4], [x + 34, y + 4]]);
+    }
+
+    ctx.fillStyle = '#94ae62';
+    ctx.beginPath();
+    ctx.moveTo(110, 177);
+    const leaf = [
+      [84, 160], [91, 153], [73, 141], [96, 142], [98, 133],
+      [114, 145], [121, 141], [125, 161], [147, 145], [150, 153],
+      [169, 153], [156, 165], [158, 171], [137, 174], [135, 183]
+    ];
+    leaf.forEach(point => ctx.lineTo(...point));
+    ctx.closePath();
+    ctx.fill();
+
+    dot(121, 173, 7, '#de595c');
+    dot(134, 174, 7, '#cb374a');
+    dot(127, 183, 7, '#f48174');
+    line('#edcb83', 2, [[55, 43], [55, 100]]);
+    dot(55, 116, 17, '#b6374c');
+    dot(50, 110, 4, '#f69f93');
+    ctx.restore();
+  }
+
+  function drawUkulele(x, y, angle, color, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.bezierCurveTo(32, 4, 36, 28, 25, 47);
+    ctx.bezierCurveTo(18, 61, 47, 61, 47, 91);
+    ctx.bezierCurveTo(47, 132, -47, 132, -47, 91);
+    ctx.bezierCurveTo(-47, 61, -18, 61, -25, 47);
+    ctx.bezierCurveTo(-36, 28, -32, 4, 0, 4);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#f1bf79';
+    ctx.stroke();
+
+    ctx.fillStyle = '#4a3026';
+    ctx.fillRect(-9, -76, 18, 103);
+    ctx.fillRect(-14, -101, 28, 29);
+    dot(0, 47, 13, '#392820');
+    ctx.fillRect(-15, 87, 30, 7);
+
+    for (const string of [-5.4, -1.8, 1.8, 5.4]) {
+      line('#fff0cd', 1, [[string, -93], [string, 90]]);
+    }
+
+    for (const fret of [-66, -54, -43, -33, -23, -14, -6, 2, 9, 16]) {
+      line('#bc9971', 1, [[-9, fret], [9, fret]]);
+    }
+
+    for (const pegX of [-16, 16]) {
+      for (const pegY of [-94, -81]) dot(pegX, pegY, 3, '#e6c386');
+    }
+    ctx.restore();
+  }
+
+  if (ctx) {
+    drawEvergreen(false);
+    drawEvergreen(true);
+    drawUkulele(280, 115, -.44, '#a64c36', .85);
+    drawUkulele(380, 105, 0, '#bd7041', .94);
+    drawUkulele(480, 115, .44, '#9d503f', .85);
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#c7a76e';
+    ctx.lineWidth = 2;
+    ctx.moveTo(9, 190);
+    ctx.quadraticCurveTo(380, 263, 751, 190);
+    ctx.stroke();
+
+    const lightColors = ['#ffcb73', '#fa8f83', '#c2dfa2'];
+    for (let i = 0; i < 15; i++) {
+      const t = (i + 1) / 16;
+      dot(9 + 742 * t, 195 + 146 * t * (1 - t), 4, lightColors[i % 3]);
+    }
+  }
 </script>
 </body>
 </html>
